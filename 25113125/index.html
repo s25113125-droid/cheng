@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手沖咖啡入門</title>
+  <!-- 載入 Tailwind CSS CDN 讓樣式可以直接在瀏覽器生效 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FAF7F2] text-[#4A321F] flex flex-col font-sans">
+
+  <!-- 1. Header -->
+  <header class="bg-[#4A321F] text-[#F5EBE0] py-12 px-4 text-center shadow-md">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-bold tracking-wider mb-3">手沖咖啡入門</h1>
+      <p class="text-lg text-[#E3D5CA]">用一杯好咖啡，開啟你的慢生活日常</p>
+    </div>
+  </header>
+
+  <!-- 2. Nav -->
+  <nav class="bg-[#6F4E37] sticky top-0 z-10 shadow">
+    <ul class="flex flex-wrap justify-center gap-6 py-3 px-4 max-w-4xl mx-auto">
+      <li>
+        <a href="#intro" class="text-[#F5EBE0] hover:text-[#D5BDAF] font-medium transition-colors">簡介</a>
+      </li>
+      <li>
+        <a href="#steps" class="text-[#F5EBE0] hover:text-[#D5BDAF] font-medium transition-colors">沖煮步驟</a>
+      </li>
+      <li>
+        <a href="#tools" class="text-[#F5EBE0] hover:text-[#D5BDAF] font-medium transition-colors">必備器具</a>
+      </li>
+      <li>
+        <a href="#subscribe" class="text-[#F5EBE0] hover:text-[#D5BDAF] font-medium transition-colors">訂閱電子報</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-10 space-y-10">
+
+    <!-- 3. Intro -->
+    <section id="intro" class="bg-white rounded-2xl shadow-sm p-8 border border-[#E3D5CA]">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-shrink-0">
+          <!-- 咖啡杯 SVG 插圖 -->
+          <svg
+            viewBox="0 0 200 200"
+            class="w-40 h-40 mx-auto drop-shadow-md"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="咖啡杯插圖"
+          >
+            <path d="M75 55 Q65 40 75 25 T75 10" fill="none" stroke="#A67B5B" stroke-width="5" stroke-linecap="round" />
+            <path d="M100 50 Q90 35 100 20 T100 5" fill="none" stroke="#A67B5B" stroke-width="5" stroke-linecap="round" />
+            <path d="M125 55 Q115 40 125 25 T125 10" fill="none" stroke="#A67B5B" stroke-width="5" stroke-linecap="round" />
+            <path d="M145 85 C175 85, 175 135, 140 135" fill="none" stroke="#6F4E37" stroke-width="12" stroke-linecap="round" />
+            <path d="M45 75 H145 L135 150 C133 165, 120 175, 105 175 H85 C70 175, 57 165, 55 150 Z" fill="#F5EBE0" stroke="#6F4E37" stroke-width="8" stroke-linejoin="round" />
+            <ellipse cx="95" cy="75" rx="50" ry="12" fill="#4A321F" />
+            <ellipse cx="95" cy="180" rx="70" ry="12" fill="#E3D5CA" stroke="#6F4E37" stroke-width="6" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-[#4A321F] mb-4 border-b-2 border-[#D5BDAF] pb-2 inline-block">
+            什麼是手沖咖啡？
+          </h2>
+          <p class="text-[#5C4033] leading-relaxed mb-3">
+            手沖咖啡（Pour-over Coffee）是一種透過人工控制熱水流速、水溫與注水方式，讓熱水均勻萃取出咖啡豆風味的沖煮方法。
+          </p>
+          <p class="text-[#5C4033] leading-relaxed">
+            相比於全自動咖啡機，手沖能讓你更細膩地感受不同產區咖啡豆的果香、花香與醇厚口感，也是一段非常療癒的靜心時光。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Steps -->
+    <section id="steps" class="bg-white rounded-2xl shadow-sm p-8 border border-[#E3D5CA]">
+      <h2 class="text-2xl font-bold text-[#4A321F] mb-6 border-b-2 border-[#D5BDAF] pb-2 inline-block">
+        基本沖煮步驟
+      </h2>
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <li class="flex gap-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#EDE0D4]">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#6F4E37] text-white font-bold flex items-center justify-center">1</span>
+          <div>
+            <h3 class="font-bold text-[#4A321F] mb-1">溫杯與潤濕濾紙</h3>
+            <p class="text-sm text-[#5C4033] leading-relaxed">將濾紙摺好放入濾杯，用熱水均勻淋濕濾紙，去除紙味並同時溫熱下壺。</p>
+          </div>
+        </li>
+        <li class="flex gap-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#EDE0D4]">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#6F4E37] text-white font-bold flex items-center justify-center">2</span>
+          <div>
+            <h3 class="font-bold text-[#4A321F] mb-1">研磨與倒粉</h3>
+            <p class="text-sm text-[#5C4033] leading-relaxed">依個人喜好準備約 15g 咖啡豆，研磨至二號砂糖粗細，輕拍濾杯使粉面平整。</p>
+          </div>
+        </li>
+        <li class="flex gap-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#EDE0D4]">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#6F4E37] text-white font-bold flex items-center justify-center">3</span>
+          <div>
+            <h3 class="font-bold text-[#4A321F] mb-1">悶蒸（Blooming）</h3>
+            <p class="text-sm text-[#5C4033] leading-relaxed">以約 90°C 的熱水，由中心畫小圓注入約 30ml，靜置 30 秒讓咖啡粉釋放二氧化碳。</p>
+          </div>
+        </li>
+        <li class="flex gap-4 p-4 rounded-xl bg-[#FAF7F2] border border-[#EDE0D4]">
+          <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#6F4E37] text-white font-bold flex items-center justify-center">4</span>
+          <div>
+            <h3 class="font-bold text-[#4A321F] mb-1">分段注水萃取</h3>
+            <p class="text-sm text-[#5C4033] leading-relaxed">分 2～3 次緩慢畫圓注水至總水量 225ml，待咖啡液完全滴落即可移開濾杯享用。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Tools -->
+    <section id="tools" class="bg-white rounded-2xl shadow-sm p-8 border border-[#E3D5CA]">
+      <h2 class="text-2xl font-bold text-[#4A321F] mb-6 border-b-2 border-[#D5BDAF] pb-2 inline-block">
+        新手必備器具
+      </h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <li class="p-4 rounded-xl border-l-4 border-[#6F4E37] bg-[#FAF7F2]">
+          <h3 class="font-bold text-[#4A321F]">濾杯與濾紙</h3>
+          <p class="text-sm text-[#5C4033] mt-1">常見有 V60 錐形、扇形與蛋糕濾杯。</p>
+        </li>
+        <li class="p-4 rounded-xl border-l-4 border-[#6F4E37] bg-[#FAF7F2]">
+          <h3 class="font-bold text-[#4A321F]">細口手沖壺</h3>
+          <p class="text-sm text-[#5C4033] mt-1">方便穩定控制注水的大小與力道。</p>
+        </li>
+        <li class="p-4 rounded-xl border-l-4 border-[#6F4E37] bg-[#FAF7F2]">
+          <h3 class="font-bold text-[#4A321F]">電子秤與計時器</h3>
+          <p class="text-sm text-[#5C4033] mt-1">精準掌握粉水比（如 1:15）與沖煮時間。</p>
+        </li>
+        <li class="p-4 rounded-xl border-l-4 border-[#6F4E37] bg-[#FAF7F2]">
+          <h3 class="font-bold text-[#4A321F]">磨豆機</h3>
+          <p class="text-sm text-[#5C4033] mt-1">現磨的咖啡豆能保留最完整的香氣。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Subscribe -->
+    <section id="subscribe" class="bg-[#EDE0D4] rounded-2xl shadow-sm p-8 text-center border border-[#D5BDAF]">
+      <h2 class="text-2xl font-bold text-[#4A321F] mb-2">訂閱電子報</h2>
+      <p class="text-[#5C4033] mb-6">每週分享咖啡豆推薦、沖煮小技巧與最新課程資訊。</p>
+
+      <form id="subscribe-form" class="flex flex-col sm:flex-row justify-center items-center gap-3 max-w-md mx-auto">
+        <label for="email-input" class="sr-only">電子信箱</label>
+        <input
+          id="email-input"
+          type="email"
+          required
+          placeholder="請輸入你的 Email"
+          class="w-full sm:flex-1 px-4 py-2.5 rounded-lg border border-[#B08968] bg-white text-[#4A321F] focus:outline-none focus:ring-2 focus:ring-[#6F4E37]"
+        />
+        <button
+          type="submit"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#6F4E37] hover:bg-[#4A321F] text-white font-medium transition-colors cursor-pointer"
+        >
+          訂閱
+        </button>
+      </form>
+
+      <div id="subscribe-status" role="status" class="hidden mt-4 inline-block px-5 py-2 rounded-lg bg-[#4A321F] text-[#F5EBE0] font-medium shadow">
+        感謝訂閱！
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="bg-[#4A321F] text-[#E3D5CA] text-center py-6 px-4 mt-12">
+    <p class="text-sm">© 2026 手沖咖啡入門・課堂作業範例(S1234567)</p>
+  </footer>
+
+  <!-- 訂閱按鈕互動腳本 -->
+  <script>
+    const form = document.getElementById('subscribe-form');
+    const emailInput = document.getElementById('email-input');
+    const statusBox = document.getElementById('subscribe-status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statusBox.classList.remove('hidden');
+      emailInput.value = '';
+    });
+  </script>
+</body>
+</html>
