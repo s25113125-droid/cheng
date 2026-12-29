@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精選飲料推薦 - 分類篩選清單</title>
+  <!-- 載入 Tailwind CSS 用於排版與美化 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts (Noto Sans TC) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 載入 React、ReactDOM 與 Babel（讓瀏覽器可以直接看懂 JSX） -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-amber-50 min-h-screen text-slate-800">
+  <!-- React 畫面會掛載在這個 div 裡面 -->
+  <div id="root"></div>
+
+  <!-- 撰寫 React 程式碼 (注意 type="text/babel") -->
+  <script type="text/babel">
+    // 從全域 React 物件取出 useState
+    const { useState } = React;
+
+    // 1. 準備資料陣列：至少 6 筆，分成 3 類（茶飲、咖啡、鮮奶）
+    const drinkData = [
+      {
+        id: 1,
+        name: "翡翠檸檬綠茶",
+        category: "茶飲",
+        price: 55,
+        description: "清新茉莉綠茶搭配新鮮檸檬汁，酸甜解膩，夏天必點。",
+        emoji: "🍋"
+      },
+      {
+        id: 2,
+        name: "莊園美式咖啡",
+        category: "咖啡",
+        price: 70,
+        description: "中淺焙耶加雪菲咖啡豆，帶有淡淡花果香氣與明亮酸值。",
+        emoji: "☕"
+      },
+      {
+        id: 3,
+        name: "黑糖珍珠鮮奶",
+        category: "鮮奶",
+        price: 65,
+        description: "慢火熬煮Q彈黑糖珍珠，倒入香醇小農鮮奶，甜蜜濃郁。",
+        emoji: "🧋"
+      },
+      {
+        id: 4,
+        name: "熟成紅茶",
+        category: "茶飲",
+        price: 35,
+        description: "嚴選斯里蘭卡茶葉，茶湯紅潤透亮，入口滑順帶有木質調香氣。",
+        emoji: "🍵"
+      },
+      {
+        id: 5,
+        name: "經典拿鐵",
+        category: "咖啡",
+        price: 85,
+        description: "義式濃縮咖啡與綿密奶泡的完美比例，溫潤順口不苦澀。",
+        emoji: "🥛"
+      },
+      {
+        id: 6,
+        name: "大甲芋頭鮮奶",
+        category: "鮮奶",
+        price: 75,
+        description: "使用在地大甲芋頭蒸煮成泥，吃得到真材實料的芋頭顆粒。",
+        emoji: "🍠"
+      }
+    ];
+
+    // 定義所有分類按鈕（包含「全部」）
+    const categories = ["全部", "茶飲", "咖啡", "鮮奶"];
+
+    // 2. 卡片元件：使用 props 接收每一筆飲料的資料
+    function DrinkCard(props) {
+      const drink = props.drink;
+
+      return (
+        <div className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow p-6 border border-amber-100 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              {/* 使用 Emoji 當作簡單的視覺圖示 */}
+              <span className="text-4xl">{drink.emoji}</span>
+              <span className="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-medium rounded-full">
+                {drink.category}
+              </span>
+            </div>
+            <h2 className="text-xl font-bold text-slate-800 mb-2">
+              {drink.name}
+            </h2>
+            <p className="text-slate-600 text-sm leading-relaxed mb-4">
+              {drink.description}
+            </p>
+          </div>
+          <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span className="text-xs text-slate-400">單價</span>
+            <span className="text-lg font-bold text-amber-600">
+              NT$ {drink.price}
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    // 3. 主元件 App
+    function App() {
+      // 使用 useState 記錄目前選擇的分類，預設是 "全部"
+      const [selectedCategory, setSelectedCategory] = useState("全部");
+
+      // 使用 filter 根據目前的分類篩選資料
+      const filteredDrinks = selectedCategory === "全部"
+        ? drinkData
+        : drinkData.filter((item) => item.category === selectedCategory);
+
+      return (
+        <div className="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+          {/* 標題區塊 */}
+          <header className="text-center mb-10">
+            <h1 className="text-3xl sm:text-4xl font-bold text-slate-800 mb-3">
+              🍹 精選飲料推薦清單
+            </h1>
+            <p className="text-slate-600">
+              點選下方的分類按鈕，找出你今天想喝的飲料！
+            </p>
+          </header>
+
+          {/* 分類按鈕區塊 */}
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {categories.map((category) => {
+              // 判斷這個按鈕是不是目前選中的分類
+              const isActive = selectedCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={
+                    isActive
+                      ? "px-5 py-2.5 rounded-full font-medium text-sm bg-amber-600 text-white shadow-sm transition-colors cursor-pointer"
+                      : "px-5 py-2.5 rounded-full font-medium text-sm bg-white text-slate-700 border border-slate-200 hover:bg-amber-50 hover:border-amber-300 transition-colors cursor-pointer"
+                  }
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 顯示目前有幾項 */}
+          <div className="flex justify-between items-center mb-6 px-1">
+            <p className="text-slate-600 font-medium">
+              目前分類：<span className="text-amber-700">{selectedCategory}</span>
+            </p>
+            <p className="text-slate-600 font-medium">
+              共 <span className="text-amber-700 font-bold">{filteredDrinks.length}</span> 項
+            </p>
+          </div>
+
+          {/* 卡片列表區塊：沒有資料時顯示「目前沒有資料」，有資料時用 map 產生卡片 */}
+          {filteredDrinks.length === 0 ? (
+            <div className="bg-white rounded-2xl p-12 text-center border border-dashed border-slate-300">
+              <p className="text-slate-500 text-lg">目前沒有資料</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredDrinks.map((drink) => (
+                <DrinkCard key={drink.id} drink={drink} />
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // 將 App 元件渲染到網頁的 root 元素中
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
